@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four Seasons Catering | Bespoke Luxury Hospitality</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0F',
+            charcoal: '#16161A',
+            champagne: '#C5A059',
+            champagneLight: '#DEC083',
+            ivory: '#FAF8F5',
+            muted: '#9CA3AF'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0D0D0F;
+      color: #FAF8F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #DEC083 0%, #C5A059 50%, #9E7B37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #DEC083 0%, #C5A059 100%);
+      color: #0D0D0F;
+      transition: all 0.3s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.35);
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #C5A059;
+      cursor: pointer;
+      border: 2px solid #FAF8F5;
+    }
+    .glass-card {
+      background: rgba(22, 22, 26, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-obsidian">
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-champagne/15">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex flex-col leading-none">
+        <span class="font-serif text-2xl md:text-3xl tracking-widest gold-gradient font-semibold">FOUR SEASONS</span>
+        <span class="text-[10px] tracking-[0.35em] text-ivory/70 uppercase mt-1">Hospitality Pvt Ltd</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-ivory/80">
+        <a href="#services" class="hover:text-champagne transition">Services</a>
+        <a href="#calculator" class="hover:text-champagne transition">Menu Builder</a>
+        <a href="#gallery" class="hover:text-champagne transition">Gallery</a>
+        <a href="#testimonials" class="hover:text-champagne transition">Stories</a>
+        <a href="#contact" class="hover:text-champagne transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button onclick="openTastingModal()" class="gold-btn px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold rounded-sm">
+          Book Tasting
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(197,160,89,0.16),_transparent_60%)]"></div>
+    <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <p class="text-xs md:text-sm uppercase tracking-[0.4em] text-champagne mb-6">Bespoke Culinary Artistry • Since 2005</p>
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-medium leading-[1.08] text-ivory mb-6">
+        Crafting <span class="italic gold-gradient">Timeless</span><br />Culinary Experiences
+      </h1>
+      <p class="text-ivory/75 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+        From grand royal weddings to executive corporate galas, Four Seasons Catering curates globally inspired menus, live artisanal stations, and white-glove hospitality.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#calculator" class="gold-btn px-8 py-4 text-xs uppercase tracking-[0.22em] font-semibold rounded-sm w-full sm:w-auto">
+          Build Your Menu & Estimate
+        </a>
+        <button onclick="openTastingModal()" class="border border-champagne/50 text-ivory hover:bg-champagne/10 px-8 py-4 text-xs uppercase tracking-[0.22em] font-medium rounded-sm transition w-full sm:w-auto">
+          Schedule Private Tasting
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-6 max-w-xl mx-auto mt-16 pt-8 border-t border-champagne/20">
+        <div>
+          <p class="font-serif text-3xl text-champagne">1,500+</p>
+          <p class="text-[11px] uppercase tracking-widest text-ivory/60 mt-1">Events Curated</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-champagne">12+</p>
+          <p class="text-[11px] uppercase tracking-widest text-ivory/60 mt-1">Global Cuisines</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-champagne">5,000</p>
+          <p class="text-[11px] uppercase tracking-widest text-ivory/60 mt-1">Max Guest Capacity</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Services Grid -->
+  <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">Our Expertise</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-ivory">Signature Hospitality Services</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-12" id="serviceFilters">
+      <button data-filter="all" class="filter-btn active px-5 py-2 text-xs uppercase tracking-widest border border-champagne bg-champagne text-obsidian rounded-sm font-medium transition">All</button>
+      <button data-filter="weddings" class="filter-btn px-5 py-2 text-xs uppercase tracking-widest border border-champagne/30 text-ivory/80 hover:border-champagne rounded-sm transition">Weddings</button>
+      <button data-filter="corporate" class="filter-btn px-5 py-2 text-xs uppercase tracking-widest border border-champagne/30 text-ivory/80 hover:border-champagne rounded-sm transition">Corporate</button>
+      <button data-filter="private" class="filter-btn px-5 py-2 text-xs uppercase tracking-widest border border-champagne/30 text-ivory/80 hover:border-champagne rounded-sm transition">Private Soirées</button>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid">
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="weddings">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Weddings</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Royal Indian Banquets</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Opulent multi-course wedding spreads featuring heirloom recipes, Awadhi dum stations, and dramatic presentation.</p>
+      </div>
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="weddings">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Weddings</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Destination Celebrations</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Full-service mobile culinary brigades executing seamless multi-day celebrations across palaces, resorts, and estates.</p>
+      </div>
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="corporate">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Corporate</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Executive Galas & Summits</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Precision-timed plated dinners, artisanal coffee breaks, and international grazing tables for corporate leadership.</p>
+      </div>
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="corporate">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Corporate</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Brand Launches & VIP Lounges</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Themed canapés, molecular cocktails, and branded culinary storytelling designed to impress media and dignitaries.</p>
+      </div>
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="private">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Private Soirées</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Intimate Chef’s Tables</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Custom 7-course degustation menus prepared live in your residence with sommelier-paired mocktails and service staff.</p>
+      </div>
+      <div class="service-card glass-card p-8 rounded-sm transition hover:border-champagne/60" data-category="private">
+        <span class="text-champagne text-xs uppercase tracking-[0.25em]">Private Soirées</span>
+        <h3 class="font-serif text-2xl text-ivory mt-2 mb-3">Milestone Celebrations</h3>
+        <p class="text-sm text-ivory/70 leading-relaxed">Elevated anniversaries, cocktail nights, and festive gatherings with bespoke live grill and dessert ateliers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Builder & Live Estimate Calculator -->
+  <section id="calculator" class="py-24 bg-charcoal/50 border-y border-champagne/15">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">Interactive Concierge</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-ivory">Menu Builder & Live Estimate</h2>
+        <p class="text-ivory/65 text-sm mt-3 max-w-xl mx-auto">Configure your event tier, guest count, and curated live stations to receive an instant indicative quote.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Controls -->
+        <div class="lg:col-span-7 glass-card p-6 md:p-8 rounded-sm space-y-8">
+          <!-- Tier -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.2em] text-champagne mb-4">1. Select Culinary Tier</label>
+            <div class="grid sm:grid-cols-3 gap-3" id="tierOptions">
+              <button type="button" data-tier="Classic Elegance" data-price="1800" class="tier-btn active text-left p-4 border border-champagne bg-champagne/15 rounded-sm transition">
+                <p class="font-serif text-lg text-ivory">Classic Elegance</p>
+                <p class="text-xs text-champagne mt-1">₹1,800 / guest</p>
+              </button>
+              <button type="button" data-tier="Royal Heritage" data-price="2600" class="tier-btn text-left p-4 border border-champagne/25 hover:border-champagne/60 rounded-sm transition">
+                <p class="font-serif text-lg text-ivory">Royal Heritage</p>
+                <p class="text-xs text-champagne mt-1">₹2,600 / guest</p>
+              </button>
+              <button type="button" data-tier="Signature Luxe" data-price="3600" class="tier-btn text-left p-4 border border-champagne/25 hover:border-champagne/60 rounded-sm transition">
+                <p class="font-serif text-lg text-ivory">Signature Luxe</p>
+                <p class="text-xs text-champagne mt-1">₹3,600 / guest</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Guest Count -->
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label for="guestSlider" class="text-xs uppercase tracking-[0.2em] text-champagne">2. Expected Guest Count</label>
+              <span id="guestCountDisplay" class="font-serif text-2xl text-ivory">200 Guests</span>
+            </div>
+            <input id="guestSlider" type="range" min="50" max="1500" step="25" value="200" class="w-full h-1.5 bg-ivory/20 rounded-lg appearance-none cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-ivory/50 mt-2">
+              <span>50</span>
+              <span>500</span>
+              <span>1,000</span>
+              <span>1,500</span>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.2em] text-champagne mb-4">3. Enhance With Live Stations & Styling</label>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-4 border border-champagne/20 rounded-sm cursor-pointer hover:border-champagne/50 transition">
+                <input type="checkbox" class="addon-cb mt-1 accent-[#C5A059]" data-name="Live Artisanal Chaat Counter" data-price="250" data-type="perGuest" />
+                <div>
+                  <p class="text-sm text-ivory font-medium">Live Artisanal Chaat Counter</p>
+                  <p class="text-xs text-ivory/60">+₹250 / guest</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-4 border border-champagne/20 rounded-sm cursor-pointer hover:border-champagne/50 transition">
+                <input type="checkbox" class="addon-cb mt-1 accent-[#C5A059]" data-name="Craft Mocktail & Elixir Bar" data-price="350" data-type="perGuest" />
+                <div>
+                  <p class="text-sm text-ivory font-medium">Craft Mocktail & Elixir Bar</p>
+                  <p class="text-xs text-ivory/60">+₹350 / guest</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-4 border border-champagne/20 rounded-sm cursor-pointer hover:border-champagne/50 transition">
+                <input type="checkbox" class="addon-cb mt-1 accent-[#C5A059]" data-name="Molecular Dessert Atelier" data-price="300" data-type="perGuest" />
+                <div>
+                  <p class="text-sm text-ivory font-medium">Molecular Dessert Atelier</p>
+                  <p class="text-xs text-ivory/60">+₹300 / guest</p>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-4 border border-champagne/20 rounded-sm cursor-pointer hover:border-champagne/50 transition">
+                <input type="checkbox" class="addon-cb mt-1 accent-[#C5A059]" data-name="Royal Floral Table Styling" data-price="45000" data-type="flat" />
+                <div>
+                  <p class="text-sm text-ivory font-medium">Royal Floral Table Styling</p>
+                  <p class="text-xs text-ivory/60">+₹45,000 flat</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Estimate Summary -->
+        <div class="lg:col-span-5 glass-card p-6 md:p-8 rounded-sm border-champagne/40 lg:sticky lg:top-24">
+          <p class="text-xs uppercase tracking-[0.25em] text-champagne mb-2">Indicative Proposal</p>
+          <h3 class="font-serif text-3xl text-ivory mb-6">Your Event Estimate</h3>
+
+          <div class="space-y-3 text-sm border-b border-champagne/20 pb-5 mb-5">
+            <div class="flex justify-between">
+              <span class="text-ivory/70">Selected Tier</span>
+              <span id="summaryTier" class="text-ivory font-medium">Classic Elegance</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ivory/70">Guests</span>
+              <span id="summaryGuests" class="text-ivory font-medium">200</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ivory/70">Base Menu Subtotal</span>
+              <span id="summaryBase" class="text-ivory">₹3,60,000</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ivory/70">Selected Enhancements</span>
+              <span id="summaryAddons" class="text-ivory">₹0</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-baseline mb-2">
+            <span class="text-xs uppercase tracking-widest text-ivory/70">Estimated Total*</span>
+            <span id="summaryTotal" class="font-serif text-4xl gold-gradient font-semibold">₹3,60,000</span>
+          </div>
+          <p class="text-[11px] text-ivory/50 mb-7">*Indicative estimate excluding applicable GST, venue logistics, and seasonal customization.</p>
+
+          <div class="space-y-3">
+            <button onclick="sendWhatsAppQuote()" class="gold-btn w-full py-3.5 text-xs uppercase tracking-[0.2em] font-semibold rounded-sm">
+              Send Quote via WhatsApp
+            </button>
+            <button onclick="downloadQuote()" class="w-full py-3.5 text-xs uppercase tracking-[0.2em] font-medium border border-champagne/40 text-ivory hover:bg-champagne/10 rounded-sm transition">
+              Download Quote Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <section id="gallery" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">Visual Showcase</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-ivory">Curated Moments</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <button onclick="openLightbox(this)" data-caption="Grand Buffet & Floral Table Architecture" class="group relative overflow-hidden rounded-sm aspect-[4/3] bg-charcoal">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Wedding Banquet" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <span class="text-xs uppercase tracking-widest text-ivory">Grand Banquet Setup</span>
+        </div>
+      </button>
+      <button onclick="openLightbox(this)" data-caption="Artisanal Hors d’Oeuvres & Plated Course" class="group relative overflow-hidden rounded-sm aspect-[4/3] bg-charcoal">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Fine Dining" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <span class="text-xs uppercase tracking-widest text-ivory">Fine Dining Craft</span>
+        </div>
+      </button>
+      <button onclick="openLightbox(this)" data-caption="Evening Cocktail & Mocktail Bar" class="group relative overflow-hidden rounded-sm aspect-[4/3] bg-charcoal">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Craft Bar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+          <span class="text-xs uppercase tracking-widest text-ivory">Craft Beverage Bar</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Testimonials Carousel -->
+  <section id="testimonials" class="py-24 bg-charcoal/40 border-y border-champagne/15 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-4">Client Praise</p>
+      <div id="testimonialContent" class="min-h-[170px] flex flex-col justify-center transition-opacity duration-300">
+        <p id="testimonialQuote" class="font-serif italic text-2xl md:text-3xl text-ivory leading-relaxed mb-6">
+          “Four Seasons turned our daughter’s wedding reception into an unforgettable culinary theater. Every single guest is still talking about the live Awadhi station and flawless service.”
+        </p>
+        <p id="testimonialAuthor" class="text-xs uppercase tracking-[0.25em] text-champagne">— The Kapoor Family, New Delhi</p>
+      </div>
+      <div class="flex justify-center gap-4 mt-8">
+        <button onclick="changeTestimonial(-1)" class="px-4 py-2 border border-champagne/30 text-ivory hover:border-champagne rounded-sm text-xs uppercase tracking-widest transition">Prev</button>
+        <button onclick="changeTestimonial(1)" class="px-4 py-2 border border-champagne/30 text-ivory hover:border-champagne rounded-sm text-xs uppercase tracking-widest transition">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 px-6 max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <p class="text-xs uppercase tracking-[0.35em] text-champagne mb-3">Get In Touch</p>
+        <h2 class="font-serif text-4xl text-ivory mb-4">Plan Your Next Event</h2>
+        <p class="text-ivory/70 text-sm leading-relaxed mb-8">
+          Share your event date, expected guest count, and culinary vision. Our hospitality director will connect with you to arrange a personalized consultation.
+        </p>
+        <div class="space-y-3 text-sm text-ivory/80">
+          <p><span class="text-champagne uppercase tracking-widest text-xs mr-2">Email:</span> concierge@fourseasons.net.in</p>
+          <p><span class="text-champagne uppercase tracking-widest text-xs mr-2">Phone:</span> +91 98100 00000</p>
+          <p><span class="text-champagne uppercase tracking-widest text-xs mr-2">HQ:</span> New Delhi NCR, India</p>
+        </div>
+      </div>
+      <form id="contactForm" class="glass-card p-6 md:p-8 rounded-sm space-y-4">
+        <input type="text" id="cName" placeholder="Full Name" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory placeholder-ivory/40 rounded-sm focus:outline-none focus:border-champagne" />
+        <input type="email" id="cEmail" placeholder="Email Address" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory placeholder-ivory/40 rounded-sm focus:outline-none focus:border-champagne" />
+        <input type="tel" id="cPhone" placeholder="Phone Number" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory placeholder-ivory/40 rounded-sm focus:outline-none focus:border-champagne" />
+        <textarea id="cMsg" rows="4" placeholder="Tell us about your event date, venue, and preferences..." required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory placeholder-ivory/40 rounded-sm focus:outline-none focus:border-champagne"></textarea>
+        <button type="submit" class="gold-btn w-full py-3.5 text-xs uppercase tracking-[0.2em] font-semibold rounded-sm">Submit Inquiry</button>
+        <p id="formFeedback" class="text-xs text-center text-champagne hidden mt-2">Thank you. Our concierge team will reach out shortly.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-champagne/15 py-10 px-6 text-center text-xs text-ivory/50 tracking-widest uppercase">
+    © 2026 Four Seasons Hospitality Pvt Ltd. All Rights Reserved.
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 bg-obsidian/95 hidden items-center justify-center p-6" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain rounded-sm border border-champagne/30" />
+      <p id="lightboxCaption" class="text-ivory/80 font-serif text-xl mt-4"></p>
+      <button onclick="closeLightbox()" class="mt-4 px-6 py-2 text-xs uppercase tracking-widest border border-champagne/40 text-champagne rounded-sm">Close</button>
+    </div>
+  </div>
+
+  <!-- Tasting Booking Modal -->
+  <div id="tastingModal" class="fixed inset-0 z-50 bg-obsidian/90 hidden items-center justify-center p-6" onclick="closeTastingModal()">
+    <div class="glass-card max-w-md w-full p-8 rounded-sm border-champagne/40" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-serif text-2xl text-ivory">Book Private Tasting</h3>
+        <button onclick="closeTastingModal()" class="text-ivory/60 hover:text-champagne text-xl">&times;</button>
+      </div>
+      <form id="tastingForm" class="space-y-4">
+        <input type="text" placeholder="Your Name" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory rounded-sm focus:outline-none focus:border-champagne" />
+        <input type="date" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory rounded-sm focus:outline-none focus:border-champagne" />
+        <input type="tel" placeholder="Phone Number" required class="w-full bg-obsidian/70 border border-champagne/25 px-4 py-3 text-sm text-ivory rounded-sm focus:outline-none focus:border-champagne" />
+        <button type="submit" class="gold-btn w-full py-3 text-xs uppercase tracking-[0.2em] font-semibold rounded-sm">Confirm Request</button>
+        <p id="tastingFeedback" class="text-xs text-center text-champagne hidden">Tasting request received. We will confirm your slot shortly.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Format INR
+    const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
+
+    // Calculator State
+    let selectedTier = 'Classic Elegance';
+    let selectedTierPrice = 1800;
+
+    const guestSlider = document.getElementById('guestSlider');
+    const guestCountDisplay = document.getElementById('guestCountDisplay');
+    const addonCheckboxes = document.querySelectorAll('.addon-cb');
+
+    function updateEstimate() {
+      const guests = parseInt(guestSlider.value, 10);
+      guestCountDisplay.textContent = `${guests} Guests`;
+
+      const baseTotal = guests * selectedTierPrice;
+      let addonTotal = 0;
+
+      addonCheckboxes.forEach(cb => {
+        if (cb.checked) {
+          const price = parseInt(cb.dataset.price, 10);
+          addonTotal += cb.dataset.type === 'perGuest' ? price * guests : price;
+        }
+      });
+
+      const grandTotal = baseTotal + addonTotal;
+
+      document.getElementById('summaryTier').textContent = selectedTier;
+      document.getElementById('summaryGuests').textContent = guests;
+      document.getElementById('summaryBase').textContent = formatINR(baseTotal);
+      document.getElementById('summaryAddons').textContent = formatINR(addonTotal);
+      document.getElementById('summaryTotal').textContent = formatINR(grandTotal);
+    }
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.classList.remove('active', 'border-champagne', 'bg-champagne/15');
+          b.classList.add('border-champagne/25');
+        });
+        btn.classList.add('active', 'border-champagne', 'bg-champagne/15');
+        btn.classList.remove('border-champagne/25');
+        selectedTier = btn.dataset.tier;
+        selectedTierPrice = parseInt(btn.dataset.price, 10);
+        updateEstimate();
+      });
+    });
+
+    guestSlider.addEventListener('input', updateEstimate);
+    addonCheckboxes.forEach(cb => cb.addEventListener('change', updateEstimate));
+
+    function getSelectedAddonsList() {
+      const items = [];
+      addonCheckboxes.forEach(cb => {
+        if (cb.checked) items.push(cb.dataset.name);
+      });
+      return items.length ? items.join(', ') : 'None';
+    }
+
+    function sendWhatsAppQuote() {
+      const guests = guestSlider.value;
+      const total = document.getElementById('summaryTotal').textContent;
+      const addons = getSelectedAddonsList();
+      const msg = encodeURIComponent(
+        `Hello Four Seasons Hospitality,
+I would like to request a quote:
+• Tier: ${selectedTier}
+• Guests: ${guests}
+• Enhancements: ${addons}
+• Indicative Estimate: ${total}`
+      );
+      window.open(`https://wa.me/919810000000?text=${msg}`, '_blank');
+    }
+
+    function downloadQuote() {
+      const guests = guestSlider.value;
+      const base = document.getElementById('summaryBase').textContent;
+      const addonsTotal = document.getElementById('summaryAddons').textContent;
+      const total = document.getElementById('summaryTotal').textContent;
+      const addonsList = getSelectedAddonsList();
+      const content = `FOUR SEASONS HOSPITALITY PVT LTD
+Indicative Catering Estimate
+=================================
+Tier: ${selectedTier}
+Guests: ${guests}
+Base Subtotal: ${base}
+Enhancements: ${addonsList} (${addonsTotal})
+Estimated Total*: ${total}
+
+*Indicative estimate excluding applicable GST and venue logistics.
+Contact: concierge@fourseasons.net.in | +91 98100 00000`;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Four-Seasons-Catering-Estimate.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Service Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-champagne', 'text-obsidian', 'border-champagne');
+          b.classList.add('border-champagne/30', 'text-ivory/80');
+        });
+        btn.classList.add('active', 'bg-champagne', 'text-obsidian', 'border-champagne');
+        btn.classList.remove('border-champagne/30', 'text-ivory/80');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Lightbox
+    function openLightbox(btn) {
+      const img = btn.querySelector('img');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCaption').textContent = btn.dataset.caption;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Tasting Modal
+    function openTastingModal() {
+      const modal = document.getElementById('tastingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeTastingModal() {
+      const modal = document.getElementById('tastingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('tastingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('tastingFeedback').classList.remove('hidden');
+      setTimeout(() => {
+        closeTastingModal();
+        e.target.reset();
+        document.getElementById('tastingFeedback').classList.add('hidden');
+      }, 1800);
+    });
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formFeedback').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Testimonials Carousel
+    const testimonials = [
+      {
+        quote: '“Four Seasons turned our daughter’s wedding reception into an unforgettable culinary theater. Every single guest is still talking about the live Awadhi station and flawless service.”',
+        author: '— The Kapoor Family, New Delhi'
+      },
+      {
+        quote: '“Their precision and elegance for our 600-guest leadership summit were unmatched. From plated courses to the artisanal coffee lounge, every detail felt five-star.”',
+        author: '— R. Mehta, VP Operations'
+      },
+      {
+        quote: '“Hosting an intimate 80-guest anniversary dinner at home felt effortless. The chef’s tasting menu and mocktail bar exceeded every expectation.”',
+        author: '— A. & S. Malhotra, Gurugram'
+      }
+    ];
+    let currentT = 0;
+    function changeTestimonial(dir) {
+      currentT = (currentT + dir + testimonials.length) % testimonials.length;
+      document.getElementById('testimonialQuote').textContent = testimonials[currentT].quote;
+      document.getElementById('testimonialAuthor').textContent = testimonials[currentT].author;
+    }
+
+    updateEstimate();
+  </script>
+</body>
+</html>
